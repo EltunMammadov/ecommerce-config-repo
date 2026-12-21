@@ -1,0 +1,22 @@
+server:
+  port: 7071
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/identity_db
+    username: ${IDENTITY_DB_USERNAME}
+    password: ${IDENTITY_DB_PASSWORD}
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: ${REDIS_PASSWORD}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    issuer: ecommerce-identity
+    access-token-ttl: 15m
+    refresh-token-ttl: 7d
